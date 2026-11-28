@@ -1,0 +1,26 @@
+document,field,complete
+model_card,intended_use,True
+model_card,out_of_scope_uses,True
+model_card,training_data,True
+model_card,evaluation_data,True
+model_card,metrics_by_group,True
+model_card,limitations,True
+model_card,ethical_considerations,True
+model_card,owner,True
+datasheet,motivation,True
+datasheet,composition,True
+datasheet,collection,True
+datasheet,preprocessing,True
+datasheet,uses,True
+datasheet,distribution,True
+datasheet,maintenance,True
+audit_log,dataset_checksums,True
+audit_log,split_hash,True
+audit_log,protocol_hash,True
+audit_log,commit_hash,True
+audit_log,seeds,True
+audit_log,library_versions,True
+audit_log,run_dates,True
+audit_log,auditors,True
+sign-off,Lawal Adeolu Ridhwan,True
+sign-off,Prithu Proshan Sharma,True

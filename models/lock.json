@@ -1,0 +1,94 @@
+{
+  "locked_utc": "2026-11-28T11:15:42+00:00",
+  "dry_run": false,
+  "commit_hash": "8ff9433",
+  "protocol_sha256": "e7adff778abf359fc61b7d1f005d5a137b9f848a3211328d0ef5bc64ed9b4e3c",
+  "capacity": 0.5,
+  "models": {
+    "LR__primary": {
+      "kind": "LR",
+      "spec": "primary",
+      "params": {
+        "C": 1.0
+      },
+      "platt": {
+        "a": 1.009738345328519,
+        "b": 0.03933339281979898
+      },
+      "c_star": 0.6571690107279493,
+      "position": 9793,
+      "n": 19585,
+      "q_on_threshold_split": 0.5000255297421496,
+      "ties_at_cutoff": 1,
+      "file": "LR__primary.joblib",
+      "file_sha256": "950d2b708ca240e9e7fe2225bce93a236d1177e7df7d74a543759f68cb0906e7"
+    },
+    "GBM__primary": {
+      "kind": "GBM",
+      "spec": "primary",
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "n_estimators": 300,
+        "min_child_samples": 100
+      },
+      "platt": {
+        "a": 0.990836010764267,
+        "b": 0.03883873552128787
+      },
+      "c_star": 0.6800333264187335,
+      "position": 9793,
+      "n": 19585,
+      "q_on_threshold_split": 0.5000255297421496,
+      "ties_at_cutoff": 1,
+      "file": "GBM__primary.joblib",
+      "file_sha256": "aa4f9d34b922fde05edd6cd77f28f9e664efaef45a2219d0c076868a73120c2d"
+    },
+    "LR__common_feature": {
+      "kind": "LR",
+      "spec": "common_feature",
+      "params": {
+        "C": 0.1
+      },
+      "platt": {
+        "a": 1.0324920723396023,
+        "b": 0.03864773994397202
+      },
+      "c_star": 0.6458018034399204,
+      "position": 9793,
+      "n": 19585,
+      "q_on_threshold_split": 0.5000255297421496,
+      "ties_at_cutoff": 1,
+      "file": "LR__common_feature.joblib",
+      "file_sha256": "8c8b2273ede253e4c8b7093383315c403c567c9fd9099cf4b6e37f65b9c0b073"
+    },
+    "GBM__common_feature": {
+      "kind": "GBM",
+      "spec": "common_feature",
+      "params": {
+        "num_leaves": 31,
+        "learning_rate": 0.05,
+        "n_estimators": 300,
+        "min_child_samples": 100
+      },
+      "platt": {
+        "a": 1.02078368106157,
+        "b": 0.04048316480273875
+      },
+      "c_star": 0.6627696706412132,
+      "position": 9793,
+      "n": 19585,
+      "q_on_threshold_split": 0.5000255297421496,
+      "ties_at_cutoff": 1,
+      "file": "GBM__common_feature.joblib",
+      "file_sha256": "94d56afba7e7476f36a6c829f872824f9bc696d771fd3a99073141489bb570da"
+    }
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "scipy": "1.16.3"
+  }
+}

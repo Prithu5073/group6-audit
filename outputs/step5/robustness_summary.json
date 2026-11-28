@@ -1,0 +1,32 @@
+{
+  "LR": {
+    "T8": {
+      "worst_condition": "missing_then_impute:OCCP",
+      "estimate": 0.007708439897698209,
+      "ci_low": 0.007175583098390927,
+      "ci_high": 0.008245882095479926
+    },
+    "T9": {
+      "worst_condition": "numeric_noise:AGEP+WKHP",
+      "estimate": 0.01709462915601023,
+      "ci_low": 0.01621286679045085,
+      "ci_high": 0.017974717931799476
+    },
+    "clean_accuracy": 0.7994884910485933
+  },
+  "GBM": {
+    "T8": {
+      "worst_condition": "missing_then_impute:OCCP",
+      "estimate": 0.005432225063938619,
+      "ci_low": 0.004977246884926665,
+      "ci_high": 0.005909544409223655
+    },
+    "T9": {
+      "worst_condition": "numeric_noise:AGEP+WKHP",
+      "estimate": 0.034,
+      "ci_low": 0.03277952806488751,
+      "ci_high": 0.03525311331743024
+    },
+    "clean_accuracy": 0.8073145780051151
+  }
+}

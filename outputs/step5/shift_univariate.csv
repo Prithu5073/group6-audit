@@ -1,0 +1,33 @@
+feature,test,effect,effect_name,p_value,bonferroni_alpha,significant,cohort,spec
+AGEP,KS,0.00941276872716068,KS D,0.009151057972736298,0.0015625,False,TX2018,primary
+COW,chi-square,0.03835011757360118,total variation distance,1.8506915566015846e-52,0.0015625,True,TX2018,primary
+SCHL,chi-square,0.06987681923349526,total variation distance,7.206701719853744e-201,0.0015625,True,TX2018,primary
+MAR,chi-square,0.060472957243821596,total variation distance,4.0718339602487306e-126,0.0015625,True,TX2018,primary
+OCCP,chi-square,0.11890219982266304,total variation distance,0.0,0.0015625,True,TX2018,primary
+POBP,chi-square,0.612593018168495,total variation distance,0.0,0.0015625,True,TX2018,primary
+RELP,chi-square,0.06767138564193877,total variation distance,8.319354530427233e-200,0.0015625,True,TX2018,primary
+WKHP,KS,0.06953656515289008,KS D,4.110680935792538e-128,0.0015625,True,TX2018,primary
+AGEP,KS,0.02965261148677978,KS D,4.384939405832607e-22,0.0015625,True,NY2018,primary
+COW,chi-square,0.06371373988731371,total variation distance,4.169293399122112e-202,0.0015625,True,NY2018,primary
+SCHL,chi-square,0.08923649092873598,total variation distance,0.0,0.0015625,True,NY2018,primary
+MAR,chi-square,0.008239417131724285,total variation distance,9.709377378102493e-08,0.0015625,True,NY2018,primary
+OCCP,chi-square,0.1395282840429003,total variation distance,0.0,0.0015625,True,NY2018,primary
+POBP,chi-square,0.743723239601709,total variation distance,0.0,0.0015625,True,NY2018,primary
+RELP,chi-square,0.03316077190430049,total variation distance,8.304139847521255e-83,0.0015625,True,NY2018,primary
+WKHP,KS,0.05207222841438408,KS D,3.111200854513304e-67,0.0015625,True,NY2018,primary
+AGEP,KS,0.014917313848453961,KS D,1.1582824617939039e-06,0.0015625,True,CA2014,common_feature
+COW,chi-square,0.00746970363884748,total variation distance,6.7042669294965e-05,0.0015625,True,CA2014,common_feature
+SCHL,chi-square,0.03334951211907976,total variation distance,4.2708261666724754e-45,0.0015625,True,CA2014,common_feature
+MAR,chi-square,0.0182499012700489,total variation distance,5.931199218876931e-11,0.0015625,True,CA2014,common_feature
+OCCP,chi-square,0.05158954630328687,total variation distance,6.252530981246245e-170,0.0015625,True,CA2014,common_feature
+POBP,chi-square,0.04043722376174469,total variation distance,7.101451802089472e-27,0.0015625,True,CA2014,common_feature
+RELP,chi-square,0.0186497513498539,total variation distance,1.342112325529024e-10,0.0015625,True,CA2014,common_feature
+WKHP,KS,0.019945540193299194,KS D,1.4186281454928394e-11,0.0015625,True,CA2014,common_feature
+AGEP,KS,0.012494595929617769,KS D,7.249876058575992e-05,0.0015625,True,CA2022,primary
+COW,chi-square,0.026423406961963342,total variation distance,1.8596503338418133e-29,0.0015625,True,CA2022,primary
+SCHL,chi-square,0.03961356575792905,total variation distance,9.053841617813411e-63,0.0015625,True,CA2022,primary
+MAR,chi-square,0.025106195990296898,total variation distance,2.783520495443927e-21,0.0015625,True,CA2022,primary
+OCCP,chi-square,0.08447153325826348,total variation distance,5.019314357290657e-165,0.0015625,True,CA2022,primary
+POBP,chi-square,0.030703055827161145,total variation distance,3.833215538370798e-19,0.0015625,True,CA2022,primary
+RELP,chi-square,0.028014331977054396,total variation distance,0.0,0.0015625,True,CA2022,primary
+WKHP,KS,0.032442181671606396,KS D,2.353788819175567e-30,0.0015625,True,CA2022,primary

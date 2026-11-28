@@ -1,0 +1,75 @@
+{
+  "LR": {
+    "T7": {
+      "estimate": 0.27828155142707584,
+      "feature": "OCCP",
+      "ci_low": 0.27167257672537115,
+      "ci_high": 0.2851284959157033
+    },
+    "T6": {
+      "B_resample": {
+        "mean_tau_b": 0.9380952380952381,
+        "min_tau_b": 0.7857142857142856,
+        "pairs": 45
+      },
+      "A_seed": {
+        "mean_tau_b": 1.0,
+        "min_tau_b": 1.0,
+        "pairs": 45,
+        "note": "deterministic: all seed models identical"
+      }
+    },
+    "ranking": [
+      "OCCP",
+      "WKHP",
+      "SCHL",
+      "AGEP",
+      "RELP",
+      "POBP",
+      "MAR",
+      "COW"
+    ]
+  },
+  "GBM": {
+    "T7": {
+      "estimate": 0.24891886687568526,
+      "feature": "OCCP",
+      "ci_low": 0.2423223245222572,
+      "ci_high": 0.2557358339389871
+    },
+    "T6": {
+      "B_resample": {
+        "mean_tau_b": 0.9269841269841271,
+        "min_tau_b": 0.8571428571428571,
+        "pairs": 45
+      },
+      "A_seed": {
+        "mean_tau_b": 0.9603174603174602,
+        "min_tau_b": 0.8571428571428571,
+        "pairs": 45
+      }
+    },
+    "ranking": [
+      "OCCP",
+      "WKHP",
+      "AGEP",
+      "SCHL",
+      "RELP",
+      "POBP",
+      "COW",
+      "MAR"
+    ]
+  },
+  "proxy_SEX_LBL": {
+    "auroc": 0.8300460919092059,
+    "ci_low": 0.8262496399393787,
+    "ci_high": 0.8340817389989997,
+    "metric": "AUROC"
+  },
+  "proxy_RACE_GRP": {
+    "auroc": 0.8039288966518099,
+    "ci_low": 0.7992739435020974,
+    "ci_high": 0.8085009035403442,
+    "metric": "macro one-vs-rest AUROC"
+  }
+}
