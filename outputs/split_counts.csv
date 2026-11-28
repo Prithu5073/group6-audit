@@ -1,0 +1,73 @@
+split,analysis,group,n,n_above_cutoff_y1,n_at_or_below_y0,below_100_y0,below_100_y1
+calib,overall,all,19660,8120,11540,False,False
+test,overall,all,39100,16177,22923,False,False
+thresh,overall,all,19585,7941,11644,False,False
+train,overall,all,117320,48097,69223,False,False
+calib,SEX,1,10394,4875,5519,False,False
+calib,SEX,2,9266,3245,6021,False,False
+test,SEX,1,20598,9598,11000,False,False
+test,SEX,2,18502,6579,11923,False,False
+thresh,SEX,1,10274,4703,5571,False,False
+thresh,SEX,2,9311,3238,6073,False,False
+train,SEX,1,62045,28921,33124,False,False
+train,SEX,2,55275,19176,36099,False,False
+calib,RACE_GRP,Asian,3305,1620,1685,False,False
+calib,RACE_GRP,Black,958,339,619,False,False
+calib,RACE_GRP,Other single,2644,521,2123,False,False
+calib,RACE_GRP,Two+,839,295,544,False,False
+calib,RACE_GRP,White,11914,5345,6569,False,False
+test,RACE_GRP,Asian,6477,3115,3362,False,False
+test,RACE_GRP,Black,1710,577,1133,False,False
+test,RACE_GRP,Other single,4976,1038,3938,False,False
+test,RACE_GRP,Two+,1558,592,966,False,False
+test,RACE_GRP,White,24379,10855,13524,False,False
+thresh,RACE_GRP,Asian,3217,1541,1676,False,False
+thresh,RACE_GRP,Black,868,290,578,False,False
+thresh,RACE_GRP,Other single,2451,466,1985,False,False
+thresh,RACE_GRP,Two+,787,268,519,False,False
+thresh,RACE_GRP,White,12262,5376,6886,False,False
+train,RACE_GRP,Asian,19710,9441,10269,False,False
+train,RACE_GRP,Black,5021,1745,3276,False,False
+train,RACE_GRP,Other single,15116,3061,12055,False,False
+train,RACE_GRP,Two+,5022,1776,3246,False,False
+train,RACE_GRP,White,72451,32074,40377,False,False
+calib,SEX_x_RACE,Female × Asian,1655,730,925,False,False
+calib,SEX_x_RACE,Female × Black,498,167,331,False,False
+calib,SEX_x_RACE,Female × Other single,1168,173,995,False,False
+calib,SEX_x_RACE,Female × Two+,380,110,270,False,False
+calib,SEX_x_RACE,Female × White,5565,2065,3500,False,False
+calib,SEX_x_RACE,Male × Asian,1650,890,760,False,False
+calib,SEX_x_RACE,Male × Black,460,172,288,False,False
+calib,SEX_x_RACE,Male × Other single,1476,348,1128,False,False
+calib,SEX_x_RACE,Male × Two+,459,185,274,False,False
+calib,SEX_x_RACE,Male × White,6349,3280,3069,False,False
+test,SEX_x_RACE,Female × Asian,3226,1390,1836,False,False
+test,SEX_x_RACE,Female × Black,882,272,610,False,False
+test,SEX_x_RACE,Female × Other single,2249,337,1912,False,False
+test,SEX_x_RACE,Female × Two+,760,263,497,False,False
+test,SEX_x_RACE,Female × White,11385,4317,7068,False,False
+test,SEX_x_RACE,Male × Asian,3251,1725,1526,False,False
+test,SEX_x_RACE,Male × Black,828,305,523,False,False
+test,SEX_x_RACE,Male × Other single,2727,701,2026,False,False
+test,SEX_x_RACE,Male × Two+,798,329,469,False,False
+test,SEX_x_RACE,Male × White,12994,6538,6456,False,False
+thresh,SEX_x_RACE,Female × Asian,1600,688,912,False,False
+thresh,SEX_x_RACE,Female × Black,453,129,324,False,False
+thresh,SEX_x_RACE,Female × Other single,1099,158,941,False,False
+thresh,SEX_x_RACE,Female × Two+,416,138,278,False,False
+thresh,SEX_x_RACE,Female × White,5743,2125,3618,False,False
+thresh,SEX_x_RACE,Male × Asian,1617,853,764,False,False
+thresh,SEX_x_RACE,Male × Black,415,161,254,False,False
+thresh,SEX_x_RACE,Male × Other single,1352,308,1044,False,False
+thresh,SEX_x_RACE,Male × Two+,371,130,241,False,False
+thresh,SEX_x_RACE,Male × White,6519,3251,3268,False,False
+train,SEX_x_RACE,Female × Asian,9977,4258,5719,False,False
+train,SEX_x_RACE,Female × Black,2520,822,1698,False,False
+train,SEX_x_RACE,Female × Other single,6793,1001,5792,False,False
+train,SEX_x_RACE,Female × Two+,2465,768,1697,False,False
+train,SEX_x_RACE,Female × White,33520,12327,21193,False,False
+train,SEX_x_RACE,Male × Asian,9733,5183,4550,False,False
+train,SEX_x_RACE,Male × Black,2501,923,1578,False,False
+train,SEX_x_RACE,Male × Other single,8323,2060,6263,False,False
+train,SEX_x_RACE,Male × Two+,2557,1008,1549,False,False
+train,SEX_x_RACE,Male × White,38931,19747,19184,False,False

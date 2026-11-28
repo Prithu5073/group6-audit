@@ -1,0 +1,21 @@
+RELSHIPP,RELSHIPP_label,RELP,RELP_label,status,note,CA2022_rows
+20,Reference person,0,Reference person,one-to-one,,91401
+21,Opposite-sex husband/wife/spouse,1,Husband/wife,collapsed,opposite- and same-sex spouses merge into Husband/wife,42283
+22,Opposite-sex unmarried partner,13,Unmarried partner,collapsed,opposite- and same-sex partners merge into Unmarried partner,7104
+23,Same-sex husband/wife/spouse,1,Husband/wife,collapsed,opposite- and same-sex spouses merge into Husband/wife,834
+24,Same-sex unmarried partner,13,Unmarried partner,collapsed,opposite- and same-sex partners merge into Unmarried partner,501
+25,Biological son or daughter,2,Biological son or daughter,one-to-one,,26933
+26,Adopted son or daughter,3,Adopted son or daughter,one-to-one,,522
+27,Stepson or stepdaughter,4,Stepson or stepdaughter,one-to-one,,1196
+28,Brother or sister,5,Brother or sister,one-to-one,,3839
+29,Father or mother,6,Father or mother,one-to-one,,2350
+30,Grandchild,7,Grandchild,one-to-one,,1506
+31,Parent-in-law,8,Parent-in-law,one-to-one,,397
+32,Son-in-law or daughter-in-law,9,Son-in-law or daughter-in-law,one-to-one,,1803
+33,Other relative,10,Other relative,one-to-one,,3383
+34,Roommate or housemate,12,Housemate or roommate,ambiguous,2018 separates Roomer or boarder (11) and Housemate or roommate (12); 2022 has one code,6636
+35,Foster child,14,Foster child,one-to-one,,9
+36,Other nonrelative,15,Other nonrelative,one-to-one,,2933
+37,Institutionalized group quarters population,16,Institutionalized group quarters population,one-to-one,,882
+38,Noninstitutionalized group quarters population,17,Noninstitutionalized group quarters population,one-to-one,,6065
+,,11,Roomer or boarder,2018 code with no 2022 source,category cannot occur after mapping,0

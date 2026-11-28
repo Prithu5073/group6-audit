@@ -1,0 +1,6 @@
+cohort,role,raw_rows,has_RELP,has_RELSHIPP,files,sha256,post_filter_rows,households,prevalence_above_50k,share_at_or_below_cutoff,missing_AGEP,missing_COW,missing_SCHL,missing_MAR,missing_OCCP,missing_POBP,missing_RELP,missing_WKHP,missing_SEX,missing_RAC1P
+CA2018,train/calibration/threshold/test,378817,True,False,psam_p06.csv,dc2187fc90df2c5f6b546ee89a2b41c9a97379c9e7136461b6a6c8de871b43e0,195665,111426,0.4106,0.5894,0,0,0,0,0,0,0,0,0,0
+TX2018,geographic shift,268100,True,False,psam_p48.csv,32c73b8098aa793b6766d99455b4ce15d282a2542810e1d2842753aea64f23d3,135924,83087,0.3648,0.6352,0,0,0,0,0,0,0,0,0,0
+NY2018,geographic shift,196967,True,False,psam_p36.csv,f9bfd886b96182c4e7bde11386dd5e1c7ea2d6194ef8bb4ee6bfbb0023814a91,103021,60916,0.4147,0.5853,0,0,0,0,0,0,0,0,0,0
+CA2014,earlier-year shift,372553,True,False,ss14pca.csv,37e1426781549df56a7f184e47f5f6e0eb7ab79376431a93e337375cfc469406,183941,107574,0.3546,0.6454,0,0,0,0,0,0,0,0,0,0
+CA2022,recent-year shift (conditional on schema check),391171,False,True,psam_p06.csv,79e1693986ea578c79403a0849b2e5e13fdb0ceb210d6312fefd970bd01f32e6,200577,114524,0.4733,0.5267,0,0,0,0,0,0,0,0,0,0

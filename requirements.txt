@@ -1,0 +1,10 @@
+# Python 3.13.18 (Google Colab)
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.16.3
+lightgbm==4.6.0
+fairlearn==0.15.0
+shap==0.54.1
+folktables==0.0.12
+PyYAML==6.0.3

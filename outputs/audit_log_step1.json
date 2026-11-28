@@ -1,0 +1,48 @@
+{
+  "step": "1 - provenance and locked splits",
+  "run_utc": "2026-11-28T10:11:15+00:00",
+  "seed": 20261113,
+  "python": "3.13.18",
+  "packages": {
+    "folktables": "0.0.12",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "fairlearn": "0.15.0",
+    "shap": "0.54.1"
+  },
+  "split_file_sha256": "ec122bd965954c38a1cf93ca4fe3efdb0c16ab09e03f61a87fb651e2337b9996",
+  "acs_file_sha256": {
+    "CA2018": "dc2187fc90df2c5f6b546ee89a2b41c9a97379c9e7136461b6a6c8de871b43e0",
+    "TX2018": "32c73b8098aa793b6766d99455b4ce15d282a2542810e1d2842753aea64f23d3",
+    "NY2018": "f9bfd886b96182c4e7bde11386dd5e1c7ea2d6194ef8bb4ee6bfbb0023814a91",
+    "CA2014": "37e1426781549df56a7f184e47f5f6e0eb7ab79376431a93e337375cfc469406",
+    "CA2022": "79e1693986ea578c79403a0849b2e5e13fdb0ceb210d6312fefd970bd01f32e6"
+  },
+  "dictionary_sha256": {
+    "2014": "9dd3f70392159c4fa15b55b437ea77796f877b3ec8973561c9762b697abb1f7c",
+    "2018": "81186ab76bd469568549590d4da121bcf50c778a9c1b82f6d00d37b23142fec3",
+    "2022": "1d94e843500dc46e54672d610a0b0f4560d85eedba6bb01c2f9d5c547c2962bc"
+  },
+  "split_sizes_rows": {
+    "train": 117320,
+    "test": 39100,
+    "calib": 19660,
+    "thresh": 19585
+  },
+  "split_sizes_households": {
+    "train": 66856,
+    "test": 22285,
+    "thresh": 11143,
+    "calib": 11142
+  },
+  "cohorts_loaded": [
+    "CA2018",
+    "TX2018",
+    "NY2018",
+    "CA2014",
+    "CA2022"
+  ],
+  "model_outcomes_viewed": false
+}

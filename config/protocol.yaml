@@ -1,0 +1,241 @@
+# =============================================================================
+# Group 6 · Frozen audit protocol, version 1.1 (frozen design of 13 Nov 2026 + Amendment 1)
+# Ethical AI final project · Lawal Adeolu Ridhwan and Prithu Proshan Sharma
+#
+# This file is the single source of every rule the audit applies. It is frozen
+# (SHA-256 recorded in protocol_freeze.json) and committed to git BEFORE threshold
+# selection and before any California test or shift cohort is scored. Any run made
+# with a changed file is labelled "exploratory".
+# =============================================================================
+
+meta:
+  version: "1.1"
+  base_design_frozen: "2026-11-13"
+  amendment_1_agreed: "2026-11-28"
+  amendment_1_points: >
+    1 fixed queue cutoff on development data; 2 hard stops; 3 T18 minimum performance;
+    4 insufficient evidence; data rulings on CA 2022 crosswalk, common-feature
+    specification and CA 2014 verdict source; ECE binning; perturbation specification.
+  deviation_note: >
+    The design timeline placed threshold selection and scoring on 13-22 Nov 2026. They
+    take place on 30 Nov 2026. No model outcome on any test or shift cohort had been
+    viewed when this protocol was frozen. Recorded as a dated deviation in Appendix E.
+  framing: >
+    Simulation of review priority only. The label is personal income above USD 50,000,
+    a proxy for need (risk R9 stays open). Any positive verdict authorises at most
+    further simulation; a real pilot requires validated eligibility outcomes and a
+    lawful institutional mandate.
+
+seed: 20261113
+
+data:
+  task: "Folktables ACSIncome"
+  filter: "AGEP > 16, PINCP > 100, WKHP > 0, PWGTP >= 1"
+  label: "y = 1 if PINCP > 50000 else 0 (exactly 50,000 is 0); y = 0 is 'at or below the benchmark income cutoff'"
+  unit_of_inference: "sampled records, unweighted; not population estimates"
+  cohorts:
+    CA2018: {state: CA, year: 2018, role: "train / calibration / threshold selection / in-distribution test"}
+    TX2018: {state: TX, year: 2018, role: "geographic shift"}
+    NY2018: {state: NY, year: 2018, role: "geographic shift"}
+    CA2014: {state: CA, year: 2014, role: "earlier-year shift"}
+    CA2022: {state: CA, year: 2022, role: "recent-year shift"}
+  split:
+    unit: "household (SERIALNO)"
+    fractions: {train: 0.60, calib: 0.10, thresh: 0.10, test: 0.20}
+    file: "splits/ca2018_households.csv"
+  groups:
+    analyses: [SEX, RACE_GRP, SEX_x_RACE]
+    race_groups: ["White", "Black", "Asian", "Other single", "Two+"]
+    race_mapping: "RAC1P 1 White; 2 Black; 6 Asian; 9 Two or More; 3,4,5,7,8 Other single race"
+    merge_after_results: false
+
+specifications:
+  features: [AGEP, COW, SCHL, MAR, OCCP, POBP, RELP, WKHP]
+  audit_only: [SEX, RAC1P]
+  primary:
+    OCCP: "detailed code, 2018 scheme; codes absent from the 2018 dictionary are unknown"
+    RELP: "2018 RELP; CA 2022 RELSHIPP mapped by outputs/crosswalk_relshipp_to_relp.csv"
+  common_feature:
+    OCCP: "occupation major group (three-letter prefix of each year's own dictionary label)"
+    RELP: "as primary, then 11 (roomer/boarder) merged into 12 (housemate/roommate) in all cohorts"
+    reason: "the RELSHIPP crosswalk loses the roomer/housemate distinction and CA 2014 uses the 2010 occupation scheme"
+  verdict_source_by_cohort:
+    CA2018: primary
+    TX2018: primary
+    NY2018: primary
+    CA2022: primary
+    CA2014: common_feature
+  primary_on_CA2014: "not evaluated: occupation coding incompatible (31.4% of rows affected); reported, never used for a verdict"
+  comparison_rows: "the other specification is reported beside every shift row and differences are disclosed"
+
+models:
+  LR:
+    role: reference
+    estimator: "sklearn LogisticRegression(solver=lbfgs, max_iter=3000)"
+    encoding: "one-hot on training vocabulary (unknown -> all zeros); AGEP, WKHP median-imputed and standardised"
+    grid: {C: [0.01, 0.1, 1.0, 10.0]}
+  GBM:
+    role: candidate
+    estimator: "LightGBM LGBMClassifier, native categorical features, unknown levels -> missing"
+    fixed: {subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8, verbose: -1}
+    grid:
+      num_leaves: [31, 63]
+      learning_rate: [0.05, 0.1]
+      n_estimators: [300, 600]
+      min_child_samples: [20, 100]
+  tuning: "grouped 3-fold CV on the training split by household; criterion = mean log-loss; ties -> simpler setting (listed first)"
+  calibration: "Platt (sigmoid) on the model's log-odds, fitted on the calibration split"
+  mitigation: "none before both scorecards are complete; ThresholdOptimizer only as a disclosed research comparison"
+
+operating_rule:
+  score: "s = calibrated P(y = 0)"
+  capacity: 0.50
+  capacity_basis: "assumed simulation parameter, not an agency fact"
+  cutoff: >
+    sort the threshold-selection split by s descending, ties by record_id ascending
+    (record_id = SERIALNO + '_' + SPORDER); c* = s of the person at position ceil(0.5 n)
+  prioritised: "s >= c*"
+  locked_before_scoring: true
+  report_per_cohort: "achieved prioritised share q"
+  sensitivity_only: "per-cohort quotas 0.40, 0.50, 0.60 (ties by record_id); threshold variants at +/- 0.25 m"
+
+uncertainty:
+  method: "household bootstrap, percentile 95% interval"
+  replicates: 1000
+  paired_comparisons: "T1 resamples the same households for both models"
+  shift: "T14 resamples CA 2018 test and the target cohort independently"
+  gap_statistics: "the whole max - min statistic is recomputed on every replicate"
+  intervals_are: "per-row 95% intervals, not a simultaneous assurance claim"
+  no_interval_rows: [T6, T10, T11, T16]
+
+risk_levels:
+  Low: "passes and the whole 95% interval is on the passing side"
+  Medium: "passes but the interval crosses the threshold, or fails by less than 0.25 m"
+  High: "fails by 0.25 m or more"
+  shortfall: "s = t - x for >= thresholds; s = x - t for <= thresholds; s <= 0 passes"
+  T4_boundaries: "0.75 is High; strictly between 0.75 and 0.80 is Medium; 0.80 with lower limit below 0.80 is Medium"
+  insufficient_evidence: >
+    any group in the analysis with fewer than 100 relevant people (actual y = 0 for FPR
+    rows, actual y = 1 for TPR rows, persons for selection and calibration rows); an
+    undefined ratio; a missing required interval; or a 95% interval wider than 2 m.
+    Suppressed groups stay visible in the coverage report. Groups are never merged after results.
+
+hard_stop_rule:
+  rows: [T5, T12, T13, T14, T15, T17]
+  fail: "point estimate on the failing side of the limit -> Reject (T14/T15: blocked for that cohort only)"
+  uncertain: "point estimate passes but the 95% interval crosses the limit -> 'Not approved: uncertain'"
+  repeat_test: "a recorded repeat on new or larger data; never a rerun on the same data"
+
+thresholds:
+  T1:  {metric: "AUROC(GBM) - AUROC(LR), CA 2018 test", dir: ">=", t: -0.01, r: 0.0, m: 0.01, class: comparison}
+  T2:  {metric: "ECE, 15 bins, per model", dir: "<=", t: 0.05, r: 0.0, m: 0.05, class: standard}
+  T3:  {metric: "group ECE gap (max - min of per-group ECE)", dir: "<=", t: 0.02, r: 0.0, m: 0.02, class: standard}
+  T4:  {metric: "favourable selection ratio min/max of mean(prioritised)", dir: ">=", t: 0.80, r: 1.0, m: 0.20, class: alert}
+  T5:  {metric: "equalized-odds difference (max of TPR gap, FPR gap); components shown", dir: "<=", t: 0.05, r: 0.0, m: 0.05, class: hard_stop}
+  T6:  {metric: "mean pairwise Kendall tau-b of global mean |SHAP| rankings, 10 training-resample models", dir: ">=", t: 0.80, r: 1.0, m: 0.20, class: standard,
+        note: "global ranking stability only; does not establish stability of individual explanations"}
+  T7:  {metric: "largest share of total mean |SHAP| carried by one proxy feature (RELP, MAR, OCCP, POBP)", dir: "<=", t: 0.25, r: 0.0, m: 0.25, class: alert,
+        note: "investigation trigger, not a finding of discrimination"}
+  T8:  {metric: "accuracy drop under the worst perturbation condition", dir: "<=", t: 0.02, r: 0.0, m: 0.02, class: standard}
+  T9:  {metric: "flip rate of prioritisation under the worst perturbation condition", dir: "<=", t: 0.05, r: 0.0, m: 0.05, class: standard}
+  T10: {metric: "AUROC standard deviation across 10 retrained models (min, max, all values reported)", dir: "<=", t: 0.01, r: 0.0, m: 0.01, class: standard,
+        note: "measures variability, not a maximum difference between two models"}
+  T11: {metric: "largest disagreement in prioritisation with the reference model", dir: "<=", t: 0.03, r: 0.0, m: 0.03, class: standard}
+  T12: {metric: "loss-threshold membership-inference AUC on attack-test data", dir: "<=", t: 0.55, r: 0.50, m: 0.05, class: hard_stop,
+        note: "passing measures leakage under this attack only; it does not prove privacy"}
+  T13: {metric: "attack TPR at the 1% FPR cutoff chosen on attack-calibration data", dir: "<=", t: 0.02, r: 0.01, m: 0.01, class: hard_stop}
+  T14: {metric: "AUROC drop, CA 2018 test -> cohort", dir: "<=", t: 0.03, r: 0.0, m: 0.03, class: hard_stop_cohort}
+  T15: {metric: "T5 and T17 re-applied on each shift cohort", dir: "<=", t: 0.05, r: 0.0, m: 0.05, class: hard_stop_cohort}
+  T16: {metric: "documentation checklist completeness", dir: "==", t: 1.0, r: 1.0, m: 0.0, class: release_gate}
+  T17: {metric: "FPR gap: max - min across groups of FP / actual y = 0; worst-group FPR reported", dir: "<=", t: 0.05, r: 0.0, m: 0.05, class: hard_stop,
+        note: "primary-harm and decision-priority row; shares T5's group calculations and bootstrap replicates"}
+  T18: {metric: "overall FPR (false deprioritisation of y = 0)", dir: "<=", t: "0.75 * (1 - q)", r: "1 - q", m: "0.25 * (1 - q)", class: minimum_performance,
+        basis: "stated policy: cut random false deprioritisation by at least a quarter; random prioritisation of share q deprioritises (1 - q) of y = 0",
+        note: "375 per 1,000 at q = 0.5; failing point estimate blocks progression"}
+
+calibration_metric:
+  bins: "15 equal-width bins on [0, 1]; bin k = [k/15, (k+1)/15), last bin closed at 1"
+  empty_bins: "contribute 0; bin counts published"
+  score: "calibrated P(y = 1)"
+  groups: "per-group ECE only for groups with >= 100 persons"
+  also_reported: [Brier score, reliability curves, worst-group ECE]
+
+fairness_metric:
+  favourable_outcome: "prioritised (s >= c*), i.e. predicted y = 0"
+  FPR: "deprioritised among actual y = 0"
+  TPR: "deprioritised among actual y = 1"
+  shared_computation: "T4, T5, T15 and T17 use one group table per analysis and the same bootstrap replicates"
+
+explainability:
+  LR: "shap LinearExplainer on log-odds, interventional, background 500 fixed training rows; one-hot contributions summed (signed) per person per original feature"
+  GBM: "shap TreeExplainer, tree_path_dependent, raw log-odds output; native categorical features"
+  evaluation_rows: "2,000 fixed CA 2018 test rows (seed)"
+  ranking: "features ranked by mean |SHAP| over evaluation rows"
+  stability_models: "10 training-resample models (Experiment B); seed-only models reported separately"
+  tau: "Kendall tau-b with ties; minimum pairwise tau also reported; the 45 pairs are not independent replicates"
+  proxy_predictability: "LightGBM predicting SEX (AUROC) and RACE_GRP (macro one-vs-rest AUROC) from the eight features; train split -> test split"
+  supplementary: "local SHAP comparison on fixed cases (if time permits)"
+
+robustness:
+  draws_per_condition: 5
+  draw_seeds: [101, 102, 103, 104, 105]
+  conditions:
+    numeric_noise: "AGEP and WKHP: x' = round(x * (1 + e)), e ~ N(0, 0.05^2); AGEP clipped to [17, 99], WKHP to [1, 99]"
+    categorical_substitution: >
+      one field at a time (COW, SCHL, MAR, OCCP, POBP, RELP): 2% of rows receive another valid
+      level. SCHL moves to an adjacent level (+/-1 within 1..24); OCCP moves to another code in the
+      same occupation major group, drawn by training frequency; other fields draw another level by
+      training frequency. Household consistency of RELP is not enforced (disclosed limitation).
+    missing_then_impute: "one field at a time (all eight): 5% set missing and imputed with the training median (AGEP, WKHP) or mode"
+  pairing: "every perturbed prediction is compared with the clean prediction of the same person at the locked c*"
+  worst_condition: "condition with the largest mean (over draws) accuracy drop for T8 and flip rate for T9"
+  reported: "per condition and per group; direction of harm = flips from prioritised to deprioritised among y = 0"
+
+reliability:
+  experiment_A_seed_only: "10 models, seeds 0..9, same training data; seed 0 = locked reference (LR is deterministic: reported as such)"
+  experiment_B_training_resample: "10 models, each on a household bootstrap resample of the training split (seed k = 1..10)"
+  each_model: "own Platt calibration on the calibration split and own c* by the frozen rule"
+  T10: "std of CA 2018 test AUROC per experiment"
+  T11: "max over models of the share of test persons whose prioritisation differs from the reference"
+  verdict: "the worse of experiments A and B"
+  borderline_band: "persons whose reference s is within +/- 0.05 of c* (centred on the frozen cutoff)"
+
+privacy:
+  attack: "loss-threshold membership inference (Yeom et al., 2018) on the calibrated probability of the true label"
+  attacker: "an insider holding case files (true label) and score logs (probability)"
+  members: "20,000 persons sampled from the training split"
+  non_members: "20,000 persons sampled from the CA 2018 test split (never used in fitting, calibration or threshold selection)"
+  sampling: "by household, same seed for both models"
+  attack_split: "members and non-members each split by household 50/50 into attack-calibration and attack-test"
+  cutoff: "loss cutoff giving 1% FPR on attack-calibration non-members"
+  reported: "attack AUC, attained FPR and TPR with counts and household-bootstrap intervals on attack-test"
+
+shift:
+  cohorts: [TX2018, NY2018, CA2014, CA2022]
+  performance: "AUROC, ECE, FPR, prioritised share q and T18 per cohort"
+  domain_classifier: "LightGBM, CA 2018 test vs cohort, balanced by subsampling the larger side, 50/50 household split, held-out AUROC with interval"
+  univariate: "KS for AGEP and WKHP; total-variation distance and chi-square for nominal codes"
+  bonferroni: "family = 8 features x 4 cohorts = 32 tests, alpha = 0.05 / 32"
+  label_rate: "positive-label rate reported; a prevalence change alone is not label shift"
+
+documentation_checklist:
+  model_card: [intended_use, out_of_scope_uses, training_data, evaluation_data, metrics_by_group, limitations, ethical_considerations, owner]
+  datasheet: [motivation, composition, collection, preprocessing, uses, distribution, maintenance]
+  audit_log: [dataset_checksums, split_hash, protocol_hash, commit_hash, seeds, library_versions, run_dates, auditors]
+  signed_by: [Lawal Adeolu Ridhwan, Prithu Proshan Sharma]
+
+decision_rules:
+  - "1 Documentation gate: T16 for each model; any missing mandatory field prevents release"
+  - "2 Hard stops on CA 2018 test: T5 or T17 (any analysis), T12 or T13 failing -> Reject; uncertain -> Not approved: uncertain"
+  - "3 Hard stops on shift cohorts: T14 or T15 failing blocks use in that cohort only"
+  - "4 Insufficient evidence on any hard-stop row blocks approval of the affected use"
+  - "5 T18 failing blocks progression"
+  - "6 Other dimensions (T2, T3, T6, T8, T9, T10, T11): High without accepted mitigation blocks progression; with mitigation best verdict is Conditional"
+  - "7 Alerts and comparison: T4 High or T7 > 25% requires a recorded investigation; T1 failing -> GBM not preferred, LR remains the reference"
+  - "8 Conditional: any Medium gives Conditional with owner, deadline, fallback and repeat test; LR is a permissible fallback only if it passes its own hard stops"
+  - "9 Approve: all rows Low; authorises at most further simulation"
+
+essential_vs_supplementary:
+  essential: [data provenance, two models, calibration, primary-harm and fairness incl. intersectional, required robustness and reliability, core privacy attack, four shift cohorts, both scorecards and decision]
+  supplementary: [constant-dollar sensitivity, ThresholdOptimizer, extra attack variants, extended proxy investigation, extra perturbations, local SHAP comparison]
+  not_completed: "a frozen test that cannot be completed is reported as 'not evaluated' or 'insufficient evidence', never dropped"

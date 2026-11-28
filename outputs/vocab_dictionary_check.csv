@@ -1,0 +1,21 @@
+cohort,variable,codes_only_in_target_dict,codes_only_in_2018_dict,shared_codes_label_differs,rows_with_code_not_in_2018_dict,rows_with_shared_code_label_differs,share_rows_affected,examples
+TX2018,COW,0,0,0,0,0,0.0,
+TX2018,SCHL,0,0,0,0,0,0.0,
+TX2018,MAR,0,0,0,0,0,0.0,
+TX2018,OCCP,0,0,0,0,0,0.0,
+TX2018,POBP,0,0,0,0,0,0.0,
+NY2018,COW,0,0,0,0,0,0.0,
+NY2018,SCHL,0,0,0,0,0,0.0,
+NY2018,MAR,0,0,0,0,0,0.0,
+NY2018,OCCP,0,0,0,0,0,0.0,
+NY2018,POBP,0,0,0,0,0,0.0,
+CA2014,COW,0,0,0,0,0,0.0,
+CA2014,SCHL,0,0,0,0,0,0.0,
+CA2014,MAR,0,0,0,0,0,0.0,
+CA2014,OCCP,100,151,27,47043,10703,0.3139,230: 'MGR-Education And Childcare Administrato' vs 'MGR-EDUCATION ADMINISTRATORS' | 810: 'FIN-Property Appraisers and Assessors' vs 'FIN-APPRAISERS AND ASSESSORS OF REAL EST' | 1240: 'CMM-Other Mathematical Science Occupatio' vs 'CMM-MISCELLANEOUS MATHEMATICAL SCIENCE O'
+CA2014,POBP,1,10,1,1,19,0.0001,"463: 'South Sudan' vs 'Eastern Africa, Not Specified'"
+CA2022,COW,0,0,0,0,0,0.0,
+CA2022,SCHL,0,0,0,0,0,0.0,
+CA2022,MAR,0,0,0,0,0,0.0,
+CA2022,OCCP,0,0,13,0,5175,0.0258,"1555: 'Other Engineering Technologists And Tech' vs 'ENG-Other Engineering Technologists And ' | 2636: 'ENT-Merchandise Displayers And Windows T' vs 'ENT-Merchandise Displayers And Window Tr' | 2810: 'ENT-News Analysts, Reporters And Corresp' vs 'ENT-News Analysts, Reporters, And Journa'"
+CA2022,POBP,0,1,3,0,44,0.0002,321: 'Antigua & Barbuda' vs 'Antigua and Barbuda' | 340: 'St. Vincent & the Grenadines' vs 'St. Vincent and the Grenadines' | 341: 'Trinidad & Tobago' vs 'Trinidad and Tobago'
