@@ -37,9 +37,9 @@ Step 8 notebook and are the versions used in the final report.
 |---|---|
 | `8ff9433` | Frozen protocol v1.1 (`config/protocol.yaml`), committed before any model was fitted, the threshold was selected or any test cohort was scored |
 | `5bbef5e` | Locked models, both scorecards, signed documentation and the decision record |
-| `0391f66` | Step 8 supplementary outputs (post hoc; no frozen threshold or verdict changed) |
-| `81e8927` | Step 8 notebook and updated Step 7 notebook |
-| `bd860e5` | Report figures from Steps 7 and 8 |
+| `9906a82` | Step 8 supplementary outputs (post hoc; no frozen threshold or verdict changed) |
+| `cddb71c` | Step 8 notebook and updated Step 7 notebook |
+| `e9baccb` | Report figures from Steps 7 and 8 |
 
 ## Reproduce
 
