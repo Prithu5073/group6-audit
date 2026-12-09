@@ -1,0 +1,61 @@
+model,spec,variant,group,cutoff_s,tau,uses_race_fallback
+LR,primary,race cutoffs,White,0.6345927602662442,0.7462599854756718,
+LR,primary,race cutoffs,Other single,0.7995048027568463,0.7462599854756718,
+LR,primary,race cutoffs,Two+,0.6834029432649357,0.7462599854756718,
+LR,primary,race cutoffs,Asian,0.5898779418835547,0.7462599854756718,
+LR,primary,race cutoffs,Black,0.6576389522163557,0.7462599854756718,
+LR,primary,sex x race cutoffs,Female × White,0.6434856899521382,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Male × Other single,0.7880246763421465,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Male × Two+,0.6731190472325516,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Female × Asian,0.6141696537319197,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Male × White,0.6251814381262442,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Female × Two+,0.7100604040586022,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Male × Black,0.6438014289191973,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Female × Black,0.6866043557694299,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Female × Other single,0.8348022886076969,0.7453690904064142,False
+LR,primary,sex x race cutoffs,Male × Asian,0.5691480993236231,0.7453690904064142,False
+GBM,primary,race cutoffs,White,0.6532665939463278,0.7529411764705883,
+GBM,primary,race cutoffs,Other single,0.806600008595403,0.7529411764705883,
+GBM,primary,race cutoffs,Two+,0.7105566584074088,0.7529411764705883,
+GBM,primary,race cutoffs,Asian,0.6247160453051736,0.7529411764705883,
+GBM,primary,race cutoffs,Black,0.6486214996999669,0.7529411764705883,
+GBM,primary,sex x race cutoffs,Female × White,0.6828282373193721,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Male × Other single,0.7785518518642646,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Male × Two+,0.6901596318610899,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Female × Asian,0.6740437709552922,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Male × White,0.6261141257836125,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Female × Two+,0.7203426670971813,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Male × Black,0.6486214996999669,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Female × Black,0.6578792771720348,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Female × Other single,0.8467663165629331,0.7500000000000001,False
+GBM,primary,sex x race cutoffs,Male × Asian,0.5932004223522864,0.7500000000000001,False
+LR,common_feature,race cutoffs,White,0.6227634429811244,0.736964415395788,
+LR,common_feature,race cutoffs,Other single,0.7951368803986358,0.736964415395788,
+LR,common_feature,race cutoffs,Two+,0.6723569789408834,0.736964415395788,
+LR,common_feature,race cutoffs,Asian,0.5772967810382525,0.736964415395788,
+LR,common_feature,race cutoffs,Black,0.6235465197340431,0.736964415395788,
+LR,common_feature,sex x race cutoffs,Female × White,0.6200575764062874,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Male × Other single,0.778820534020261,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Male × Two+,0.6562844010370381,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Female × Asian,0.5772967810382525,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Male × White,0.6270360228959415,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Female × Two+,0.6822564288124399,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Male × Black,0.6163242314724744,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Female × Black,0.6263260024196032,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Female × Other single,0.8147116386517085,0.736842105263158,False
+LR,common_feature,sex x race cutoffs,Male × Asian,0.5750469748923845,0.736842105263158,False
+GBM,common_feature,race cutoffs,White,0.6356318628083969,0.746975806451613,
+GBM,common_feature,race cutoffs,Other single,0.8125536986527946,0.746975806451613,
+GBM,common_feature,race cutoffs,Two+,0.7260957913020182,0.746975806451613,
+GBM,common_feature,race cutoffs,Asian,0.6050940705634671,0.746975806451613,
+GBM,common_feature,race cutoffs,Black,0.6134013407321268,0.746975806451613,
+GBM,common_feature,sex x race cutoffs,Female × White,0.6470104116276423,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Male × Other single,0.7923837103582975,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Male × Two+,0.6729252630316916,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Female × Asian,0.6237332098100338,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Male × White,0.6277480618884296,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Female × Two+,0.7509242120200008,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Male × Black,0.608754845067182,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Female × Black,0.6433328485549258,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Female × Other single,0.8394091046328849,0.7453347969264545,False
+GBM,common_feature,sex x race cutoffs,Male × Asian,0.5714325685795054,0.7453347969264545,False
