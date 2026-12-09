@@ -18,7 +18,7 @@ failure holds in all four shift cohorts. The only permissible fallback is the ma
 
 - Decision record: [outputs/decision_record.md](outputs/decision_record.md)
 - Full scorecard, 224 atomic rows: [outputs/scorecard_full.csv](outputs/scorecard_full.csv)
-- Supplementary (post hoc) results: [outputs/step8](outputs/step8)
+- Supplementary (post hoc) results: [outputs/step8](outputs/step8) and, for the analyses requested in the final-report feedback, [outputs/step9](outputs/step9)
 
 ## Key figures
 
@@ -29,7 +29,7 @@ failure holds in all four shift cohorts. The only permissible fallback is the ma
 ![AUROC by cohort](outputs/figures/fig3_v2_auroc_by_cohort_matched.png)
 
 All figures are in [outputs/figures](outputs/figures). The `_v2` files and `fig10_local_shap.png` come from the
-Step 8 notebook and are the versions used in the final report.
+Step 8 notebook and are the versions used in the final report; `fig11_mitigation.png` (Figure 5.10) comes from Step 9.
 
 ## Integrity of the audit
 
@@ -40,6 +40,7 @@ Step 8 notebook and are the versions used in the final report.
 | `9906a82` | Step 8 supplementary outputs (post hoc; no frozen threshold or verdict changed) |
 | `cddb71c` | Step 8 notebook and updated Step 7 notebook |
 | `e9baccb` | Report figures from Steps 7 and 8 |
+| `3b2577b`, `72439c4`, `f6da470` | Step 9 notebook, outputs and Figure 5.10: fairness mitigation, local SHAP sample, retraining by group, further privacy attacks, inflation-adjusted label (post hoc; no frozen threshold or verdict changed) |
 
 ## Reproduce
 
@@ -55,9 +56,12 @@ Run the notebooks in `notebooks/` in order on Google Colab (Runtime → Run all)
 7. `Group6_Step7_Figures.ipynb`: the report figures (reads saved results only)
 8. `Group6_Step8_Supplementary.ipynb`: supplementary, post hoc analyses and the `_v2` report figures (reads the
    locked models and saved results; changes no frozen threshold or verdict)
+9. `Group6_Step9_Feedback_Analyses.ipynb`: the analyses requested in the final-report feedback (mitigation comparison,
+   local explanation stability on a stratified sample, retraining instability by group, further membership attacks,
+   inflation-adjusted label); post hoc, changes no frozen threshold or verdict
 
 The Census files are not stored here; Step 1 downloads them and checks them against the recorded checksums.
 Reruns on different hardware reproduced every verdict; individual estimates differed by at most 0.0003.
-Steps 7 and 8 were last run in Google Colab on 9 December 2026.
+Steps 7, 8 and 9 were last run in Google Colab on 9 December 2026.
 
 The pipeline code was written with AI assistance and verified by the authors; see the report's AI-use statement.
