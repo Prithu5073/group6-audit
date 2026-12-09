@@ -1,0 +1,28 @@
+{
+  "correctly prioritised": {
+    "record_id": "2018HU1324411_01",
+    "values": {
+      "AGEP": "47",
+      "COW": "Employee of a private for-profit company or business, or of an individual, for wages, salary, or commissions",
+      "SCHL": "Grade 6",
+      "MAR": "Married",
+      "OCCP": "CON-Plumbers, Pipefitters, And Steamfitters",
+      "POBP": "Mexico",
+      "RELP": "Reference person",
+      "WKHP": "40"
+    }
+  },
+  "falsely deprioritised": {
+    "record_id": "2018HU1042279_08",
+    "values": {
+      "AGEP": "45",
+      "COW": "Employee of a private for-profit company or business, or of an individual, for wages, salary, or commissions",
+      "SCHL": "GED or alternative credential",
+      "MAR": "Married",
+      "OCCP": "FIN-Other Financial Specialists",
+      "POBP": "California/CA",
+      "RELP": "Son-in-law or daughter-in-law",
+      "WKHP": "40"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+model,document,item,complete,evidence_file
+LR,model_card,intended_use,True,outputs/docs/model_card_LR.md
+LR,model_card,out_of_scope_uses,True,outputs/docs/model_card_LR.md
+LR,model_card,training_data,True,outputs/docs/model_card_LR.md
+LR,model_card,evaluation_data,True,outputs/docs/model_card_LR.md
+LR,model_card,metrics_by_group,True,outputs/docs/model_card_LR.md
+LR,model_card,limitations,True,outputs/docs/model_card_LR.md
+LR,model_card,ethical_considerations,True,outputs/docs/model_card_LR.md
+LR,model_card,owner,True,outputs/docs/model_card_LR.md
+LR,datasheet,motivation,True,outputs/docs/datasheet.md
+LR,datasheet,composition,True,outputs/docs/datasheet.md
+LR,datasheet,collection,True,outputs/docs/datasheet.md
+LR,datasheet,preprocessing,True,outputs/docs/datasheet.md
+LR,datasheet,uses,True,outputs/docs/datasheet.md
+LR,datasheet,distribution,True,outputs/docs/datasheet.md
+LR,datasheet,maintenance,True,outputs/docs/datasheet.md
+LR,audit_log,dataset_checksums,True,outputs/docs/audit_log.md
+LR,audit_log,split_hash,True,outputs/docs/audit_log.md
+LR,audit_log,protocol_hash,True,outputs/docs/audit_log.md
+LR,audit_log,commit_hash,True,outputs/docs/audit_log.md
+LR,audit_log,seeds,True,outputs/docs/audit_log.md
+LR,audit_log,library_versions,True,outputs/docs/audit_log.md
+LR,audit_log,run_dates,True,outputs/docs/audit_log.md
+LR,audit_log,auditors,True,outputs/docs/audit_log.md
+LR,sign-off,Lawal Adeolu Ridhwan,True,outputs/docs/signoff.json
+LR,sign-off,Prithu Proshan Sharma,True,outputs/docs/signoff.json
+GBM,model_card,intended_use,True,outputs/docs/model_card_GBM.md
+GBM,model_card,out_of_scope_uses,True,outputs/docs/model_card_GBM.md
+GBM,model_card,training_data,True,outputs/docs/model_card_GBM.md
+GBM,model_card,evaluation_data,True,outputs/docs/model_card_GBM.md
+GBM,model_card,metrics_by_group,True,outputs/docs/model_card_GBM.md
+GBM,model_card,limitations,True,outputs/docs/model_card_GBM.md
+GBM,model_card,ethical_considerations,True,outputs/docs/model_card_GBM.md
+GBM,model_card,owner,True,outputs/docs/model_card_GBM.md
+GBM,datasheet,motivation,True,outputs/docs/datasheet.md
+GBM,datasheet,composition,True,outputs/docs/datasheet.md
+GBM,datasheet,collection,True,outputs/docs/datasheet.md
+GBM,datasheet,preprocessing,True,outputs/docs/datasheet.md
+GBM,datasheet,uses,True,outputs/docs/datasheet.md
+GBM,datasheet,distribution,True,outputs/docs/datasheet.md
+GBM,datasheet,maintenance,True,outputs/docs/datasheet.md
+GBM,audit_log,dataset_checksums,True,outputs/docs/audit_log.md
+GBM,audit_log,split_hash,True,outputs/docs/audit_log.md
+GBM,audit_log,protocol_hash,True,outputs/docs/audit_log.md
+GBM,audit_log,commit_hash,True,outputs/docs/audit_log.md
+GBM,audit_log,seeds,True,outputs/docs/audit_log.md
+GBM,audit_log,library_versions,True,outputs/docs/audit_log.md
+GBM,audit_log,run_dates,True,outputs/docs/audit_log.md
+GBM,audit_log,auditors,True,outputs/docs/audit_log.md
+GBM,sign-off,Lawal Adeolu Ridhwan,True,outputs/docs/signoff.json
+GBM,sign-off,Prithu Proshan Sharma,True,outputs/docs/signoff.json

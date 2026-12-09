@@ -1,0 +1,33 @@
+person,record_id,model,feature,value,shap_log_odds_Y1
+correctly prioritised,2018HU1324411_01,LR,AGEP,47,0.12881304420742504
+correctly prioritised,2018HU1324411_01,LR,COW,"Employee of a private for-profit company or business, or of an individual, for wages, salary, or commissions",0.038190957233186634
+correctly prioritised,2018HU1324411_01,LR,SCHL,Grade 6,-1.1093704511272544
+correctly prioritised,2018HU1324411_01,LR,MAR,Married,0.16263554615158968
+correctly prioritised,2018HU1324411_01,LR,OCCP,"CON-Plumbers, Pipefitters, And Steamfitters",0.6129989077508889
+correctly prioritised,2018HU1324411_01,LR,POBP,Mexico,-0.34249752492519747
+correctly prioritised,2018HU1324411_01,LR,RELP,Reference person,0.37449406271049285
+correctly prioritised,2018HU1324411_01,LR,WKHP,40,0.15489462030853873
+correctly prioritised,2018HU1324411_01,GBM,AGEP,47,0.38661839371807527
+correctly prioritised,2018HU1324411_01,GBM,COW,"Employee of a private for-profit company or business, or of an individual, for wages, salary, or commissions",-0.052923174373962496
+correctly prioritised,2018HU1324411_01,GBM,SCHL,Grade 6,-1.033427645674259
+correctly prioritised,2018HU1324411_01,GBM,MAR,Married,0.09054870225725425
+correctly prioritised,2018HU1324411_01,GBM,OCCP,"CON-Plumbers, Pipefitters, And Steamfitters",0.35771463024671674
+correctly prioritised,2018HU1324411_01,GBM,POBP,Mexico,-0.5856396401589806
+correctly prioritised,2018HU1324411_01,GBM,RELP,Reference person,0.2664314248918529
+correctly prioritised,2018HU1324411_01,GBM,WKHP,40,0.3071257517391362
+falsely deprioritised,2018HU1042279_08,LR,AGEP,45,0.05880595496425926
+falsely deprioritised,2018HU1042279_08,LR,COW,"Employee of a private for-profit company or business, or of an individual, for wages, salary, or commissions",0.038190957233186634
+falsely deprioritised,2018HU1042279_08,LR,SCHL,GED or alternative credential,-0.474074357052525
+falsely deprioritised,2018HU1042279_08,LR,MAR,Married,0.16263554615158968
+falsely deprioritised,2018HU1042279_08,LR,OCCP,FIN-Other Financial Specialists,1.350793955902266
+falsely deprioritised,2018HU1042279_08,LR,POBP,California/CA,0.10483937681755048
+falsely deprioritised,2018HU1042279_08,LR,RELP,Son-in-law or daughter-in-law,-0.6445560838445906
+falsely deprioritised,2018HU1042279_08,LR,WKHP,40,0.15489462030853873
+falsely deprioritised,2018HU1042279_08,GBM,AGEP,45,0.48660166872600813
+falsely deprioritised,2018HU1042279_08,GBM,COW,"Employee of a private for-profit company or business, or of an individual, for wages, salary, or commissions",-0.04825705307573853
+falsely deprioritised,2018HU1042279_08,GBM,SCHL,GED or alternative credential,-0.7077988569133176
+falsely deprioritised,2018HU1042279_08,GBM,MAR,Married,0.04914671134944065
+falsely deprioritised,2018HU1042279_08,GBM,OCCP,FIN-Other Financial Specialists,1.1996523265016892
+falsely deprioritised,2018HU1042279_08,GBM,POBP,California/CA,0.07873918501075076
+falsely deprioritised,2018HU1042279_08,GBM,RELP,Son-in-law or daughter-in-law,-0.7711778521833845
+falsely deprioritised,2018HU1042279_08,GBM,WKHP,40,0.39766227506826457
