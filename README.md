@@ -18,16 +18,18 @@ failure holds in all four shift cohorts. The only permissible fallback is the ma
 
 - Decision record: [outputs/decision_record.md](outputs/decision_record.md)
 - Full scorecard, 224 atomic rows: [outputs/scorecard_full.csv](outputs/scorecard_full.csv)
+- Supplementary (post hoc) results: [outputs/step8](outputs/step8)
 
 ## Key figures
 
-![Primary harm by sex × race](outputs/figures/fig1_primary_harm_sex_x_race.png)
+![Primary harm by sex × race](outputs/figures/fig1_v2_primary_harm_sex_x_race.png)
 
-![FPR gap by race in every cohort](outputs/figures/fig2_fpr_gap_race_by_cohort.png)
+![FPR gap by race in every cohort](outputs/figures/fig2_v2_fpr_gap_race_by_cohort.png)
 
-![AUROC by cohort](outputs/figures/fig3_auroc_by_cohort.png)
+![AUROC by cohort](outputs/figures/fig3_v2_auroc_by_cohort_matched.png)
 
-All nine figures are in [outputs/figures](outputs/figures).
+All figures are in [outputs/figures](outputs/figures). The `_v2` files and `fig10_local_shap.png` come from the
+Step 8 notebook and are the versions used in the final report.
 
 ## Integrity of the audit
 
@@ -35,6 +37,9 @@ All nine figures are in [outputs/figures](outputs/figures).
 |---|---|
 | `8ff9433` | Frozen protocol v1.1 (`config/protocol.yaml`), committed before any model was fitted, the threshold was selected or any test cohort was scored |
 | `5bbef5e` | Locked models, both scorecards, signed documentation and the decision record |
+| `0391f66` | Step 8 supplementary outputs (post hoc; no frozen threshold or verdict changed) |
+| `81e8927` | Step 8 notebook and updated Step 7 notebook |
+| `bd860e5` | Report figures from Steps 7 and 8 |
 
 ## Reproduce
 
@@ -48,8 +53,11 @@ Run the notebooks in `notebooks/` in order on Google Colab (Runtime → Run all)
 5. `Group6_Step5_Modules.ipynb`: robustness, reliability, explainability, privacy and shift detection
 6. `Group6_Step6_Decision.ipynb`: documentation gate, full scorecard, decision record, sensitivity analyses
 7. `Group6_Step7_Figures.ipynb`: the report figures (reads saved results only)
+8. `Group6_Step8_Supplementary.ipynb`: supplementary, post hoc analyses and the `_v2` report figures (reads the
+   locked models and saved results; changes no frozen threshold or verdict)
 
 The Census files are not stored here; Step 1 downloads them and checks them against the recorded checksums.
 Reruns on different hardware reproduced every verdict; individual estimates differed by at most 0.0003.
+Steps 7 and 8 were last run in Google Colab on 9 December 2026.
 
 The pipeline code was written with AI assistance and verified by the authors; see the report's AI-use statement.
