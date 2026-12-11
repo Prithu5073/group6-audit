@@ -24,12 +24,15 @@ failure holds in all four shift cohorts. The only permissible fallback is the ma
 
 ![Primary harm by sex × race](outputs/figures/fig1_v2_primary_harm_sex_x_race.png)
 
-![FPR gap by race in every cohort](outputs/figures/fig2_v2_fpr_gap_race_by_cohort.png)
+![FPR gap by race in every cohort](outputs/figures/fig2_v3_fpr_gap_race_by_cohort.png)
 
 ![AUROC by cohort](outputs/figures/fig3_v2_auroc_by_cohort_matched.png)
 
 All figures are in [outputs/figures](outputs/figures). The `_v2` files and `fig10_local_shap.png` come from the
 Step 8 notebook and are the versions used in the final report; `fig11_mitigation.png` (Figure 5.10) comes from Step 9.
+Step 10 redraws four figures for the final layout, with larger text and no symbols as footnote markers:
+`fig2_1_system_architecture.png` (Figure 2.1), `fig2_v3_fpr_gap_race_by_cohort.png` (Figure 5.4),
+`fig5_v3_shap_importance.png` (Figure 5.7) and `fig8_1_traaf_gates.png` (Figure 8.1); no number changes.
 
 ## Integrity of the audit
 
@@ -41,6 +44,7 @@ Step 8 notebook and are the versions used in the final report; `fig11_mitigation
 | `cddb71c` | Step 8 notebook and updated Step 7 notebook |
 | `e9baccb` | Report figures from Steps 7 and 8 |
 | `3b2577b`, `72439c4`, `f6da470` | Step 9 notebook, outputs and Figure 5.10: fairness mitigation, local SHAP sample, retraining by group, further privacy attacks, inflation-adjusted label (post hoc; no frozen threshold or verdict changed) |
+| `9f36c39`, `0214a5a` | Step 10 notebook and four redrawn report figures (reads saved results only; no number changed) |
 
 ## Reproduce
 
@@ -59,6 +63,7 @@ Run the notebooks in `notebooks/` in order on Google Colab (Runtime → Run all)
 9. `Group6_Step9_Feedback_Analyses.ipynb`: the analyses requested in the final-report feedback (mitigation comparison,
    local explanation stability on a stratified sample, retraining instability by group, further membership attacks,
    inflation-adjusted label); post hoc, changes no frozen threshold or verdict
+10. `Group6_Step10_Final_Figures.ipynb`: final layout of Figures 2.1, 5.4, 5.7 and 8.1 (reads saved results only)
 
 The Census files are not stored here; Step 1 downloads them and checks them against the recorded checksums.
 Reruns on different hardware reproduced every verdict; individual estimates differed by at most 0.0003.
